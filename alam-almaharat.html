@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عالم المهارات الصغيرة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap">
+<style>
+:root{--bg:#e6f7ef;--bg2:#fff4d9;--ink:#2d3b5e;--card:#fff;--a:#5b6cff;--b:#ff7a9c;--c:#25b985;--sun:#ffbf3c;--sh:rgba(45,59,94,.2);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f2a44;--bg2:#2b2a4a;--ink:#f3f1e6;--card:#34406a;--sh:rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f2a44;--bg2:#2b2a4a;--ink:#f3f1e6;--card:#34406a;--sh:rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+#app{max-width:900px;margin:0 auto;padding:10px 14px 24px;display:flex;flex-direction:column;gap:12px;min-height:100dvh}
+#top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#top h1{margin:0;font-size:clamp(19px,4.6vw,30px);font-weight:800}
+#top div{display:flex;gap:8px}
+h2{margin:0;font-size:clamp(20px,4.5vw,28px)}
+.btn{min-height:54px;min-width:54px;border:0;border-radius:20px;padding:0 20px;font:800 clamp(16px,3.6vw,21px) Cairo,sans-serif;color:#fff;background:var(--a);box-shadow:0 5px 0 var(--sh);cursor:pointer;touch-action:manipulation}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sh)}
+.btn:focus-visible,.card:focus-visible,.st:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.b1{background:var(--b)}.btn.b2{background:var(--c)}
+.btn.lg{min-height:76px;font-size:clamp(20px,5vw,28px);padding:0 26px}
+.btn.w{width:100%}
+.btn.go{background:linear-gradient(135deg,#ff7a9c,#ffa43c)}
+#main{flex:1;display:flex;flex-direction:column;gap:14px;align-items:center}
+#main>*{width:100%}
+.bar{display:flex;align-items:center;gap:12px}
+.msg{min-height:40px;text-align:center;font-weight:800;font-size:clamp(17px,4vw,23px);color:var(--c)}
+.q{margin:0;text-align:center;font-weight:800;font-size:clamp(19px,4.6vw,27px)}
+.big{font-size:clamp(90px,26vw,170px);text-align:center;line-height:1.1}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:12px}
+.grid4,.grid3{display:grid;gap:12px;max-width:520px;margin:0 auto}
+.grid4{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}
+.card{aspect-ratio:1;border:0;border-radius:22px;background:var(--a);color:#fff;font-size:clamp(34px,10vw,60px);cursor:pointer;box-shadow:0 5px 0 var(--sh);touch-action:manipulation}
+.card.on{background:var(--card);color:var(--ink)}
+.seq{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:clamp(34px,9vw,56px);background:var(--card);border-radius:24px;padding:12px;box-shadow:0 5px 0 var(--sh);direction:ltr}
+.qm{animation:bob 1.2s ease-in-out infinite}
+.scene{font-size:clamp(56px,16vw,100px);text-align:center;background:var(--card);border-radius:28px;padding:14px;box-shadow:0 5px 0 var(--sh)}
+.hero{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:26px;padding:12px 18px;box-shadow:0 5px 0 var(--sh)}
+.hero p{margin:0;font-weight:800;font-size:20px}
+.av{font-size:clamp(50px,13vw,80px)}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.st{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:26px;background:var(--card);color:var(--ink);padding:14px 8px;font:inherit;cursor:pointer;box-shadow:0 6px 0 var(--sh);touch-action:manipulation}
+.st:active{transform:translateY(4px)}
+.st.ok{background:linear-gradient(160deg,#c8f5df,var(--card))}
+.ic{font-size:clamp(40px,10vw,56px)}.st b{font-size:clamp(16px,3.8vw,20px)}.st small{opacity:.75;font-weight:600}.sr{min-height:26px;font-size:20px}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.badge{background:var(--card);border-radius:22px;padding:12px;text-align:center;font-size:36px;box-shadow:0 4px 0 var(--sh);display:flex;flex-direction:column;gap:2px}
+.badge b{font-size:17px}.badge span{font-size:18px}
+.res{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.res .stars{font-size:clamp(50px,14vw,90px)}
+.shake{animation:sh .35s}.pop{animation:pop .5s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.08)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#qr{position:fixed;inset:0;background:rgba(30,40,70,.6);display:grid;place-items:center;z-index:20;padding:16px}
+.mc{background:var(--card);border-radius:30px;padding:22px;max-width:400px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.mc h2{font-size:24px}
+#qrcode{background:#fff;padding:14px;border-radius:16px;min-width:100px;min-height:100px;color:#333}
+#qrurl{font-size:13px;word-break:break-all;direction:ltr;opacity:.8}
+@media print{body{background:#fff}#app{display:none}#qr{position:static;background:none}.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header id="top"><h1>🌍 عالم المهارات الصغيرة</h1><div><button class="btn alt" id="mute" aria-label="الصوت">🔊</button><button class="btn alt" id="qrb">▦ رمز QR</button></div></header>
+ <main id="main"></main>
+</div>
+<div id="qr" hidden><div class="mc"><h2>امسح الرمز وتعال العب 📱</h2><div id="qrcode"></div><div id="qrurl"></div><div class="row noprint"><button class="btn b2" id="qrp">🖨️ اطبع</button><button class="btn alt" id="qrc">إغلاق</button></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+/* الصوت */
+let AC,muted=false;
+function tone(f,d=.15,t='sine',when=0,v=.12){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+when;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(g);g.connect(AC.destination);o.start(T);o.stop(T+d+.03)}catch(e){}}
+const snd={pick:()=>tone(660,.08),flip:()=>tone(520,.07,'triangle'),ok:()=>{tone(784,.12,'triangle');tone(1175,.2,'triangle',.1)},soft:()=>tone(392,.25,'sine',0,.07),win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.28,'triangle',i*.12))};
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊';if(!muted)snd.pick()};
+
+/* أدوات */
+const sh=a=>[...a].sort(()=>Math.random()-.5),sc=m=>m<=0?3:m<=2?2:1;
+const PR=['أحسنت! 🌟','رائع! 👏','ممتاز! 🎉','يا لك من ذكي! 💡','عمل جميل! 💛'],pr=()=>PR[Math.floor(Math.random()*PR.length)];
+const ST=[{e:'🧺',t:'فرز السلال',sk:'التصنيف'},{e:'🧠',t:'بطاقات الذاكرة',sk:'الذاكرة'},{e:'🌈',t:'أكمل النمط',sk:'المنطق'},{e:'🔍',t:'من المختلف؟',sk:'الانتباه'},{e:'💛',t:'تصرف جميل',sk:'السلوك الإيجابي'}];
+let S={ch:'🐻',stars:[0,0,0,0,0]},H=()=>{},H2=()=>{};
+const view=(t,b)=>{$('#main').innerHTML=`<div class="bar"><button class="btn alt" onclick="snd.pick();map()">🗺️ الخريطة</button><h2>${t}</h2></div><div id="msg" class="msg">&nbsp;</div>${b}`};
+const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
+const bump=()=>{const e=$('.big,.seq,.grid3,.scene');if(e){e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}};
+
+/* البداية */
+function start(){H=()=>{};$('#main').innerHTML=`<div class="res"><div class="big" style="font-size:90px">🌍</div><h2>اختر صديقك للرحلة</h2><div class="row">${['🐻','🐰','🦊','🐼','🦁','🐸'].map(e=>`<button class="btn alt lg" id="c${e}" onclick="pick('${e}')">${e}</button>`).join('')}</div><button class="btn go lg" onclick="snd.win();map()">🚀 ابدأ الرحلة</button></div>`;pick(S.ch,1)}
+function pick(e,q){S.ch=e;if(!q)snd.pick();document.querySelectorAll('.row .btn.lg[id^=c]').forEach(b=>b.style.outline='');const b=document.getElementById('c'+e);if(b)b.style.outline='5px solid var(--sun)'}
+
+/* الخريطة */
+function map(){H=()=>{};const tot=S.stars.reduce((a,b)=>a+b,0),done=S.stars.every(x=>x>0);
+ $('#main').innerHTML=`<div class="hero"><span class="av">${S.ch}</span><div><h2>رحلة ${S.ch}</h2><p>⭐ ${tot} / 15</p></div></div><div class="path">${ST.map((s,i)=>`<button class="st ${S.stars[i]?'ok':''}" onclick="go(${i})"><span class="ic">${s.e}</span><b>${s.t}</b><small>${s.sk}</small><span class="sr">${'⭐'.repeat(S.stars[i])||'✨'}</span></button>`).join('')}</div>${done?'<button class="btn go lg" onclick="fin()">🏆 إنجازاتي</button>':'<p class="q">اختر محطة وابدأ المغامرة!</p>'}`}
+function go(i){snd.pick();[sort,mem,pat,odd,soc][i]()}
+function end(i,st){S.stars[i]=Math.max(S.stars[i],st);snd.win();const M=['حاولت وتعلّمت، وهذا رائع! 💪','أحسنت يا بطل! 🌟','ممتاز جداً! 🎉','مذهل! أنت عبقري! 🏆'];
+ $('#main').innerHTML=`<div class="res pop"><div class="big">${S.ch}</div><div class="stars">${'⭐'.repeat(st)}</div><h2>${M[st]}</h2><div class="row"><button class="btn b2 lg" onclick="map()">🗺️ للخريطة</button><button class="btn alt lg" onclick="go(${i})">🔁 مرة أخرى</button></div></div>`}
+function fin(){const tot=S.stars.reduce((a,b)=>a+b,0);snd.win();
+ const t=tot>=13?'أنت بطل خارق، تتعلّم بسرعة وتساعد الآخرين! 🦸':tot>=9?'أداء رائع! وستصبح أقوى في كل مرة تلعب 🌟':'بداية جميلة! كل محاولة تجعلك أذكى وأقوى 💪';
+ $('#main').innerHTML=`<div class="res pop"><div class="big">${S.ch}🏆</div><h2>ملخص رحلتك</h2><p class="q">${t}</p><div class="badges" style="width:100%">${ST.map((s,i)=>`<div class="badge">${s.e}<b>${s.sk}</b><span>${'⭐'.repeat(S.stars[i])}</span></div>`).join('')}</div><p class="q">⭐ ${tot} / 15</p><div class="row"><button class="btn b2 lg" onclick="map()">🗺️ للخريطة</button><button class="btn b1 lg" onclick="S.stars=[0,0,0,0,0];start()">🔄 رحلة جديدة</button></div></div>`}
+
+/* ١ التصنيف */
+function sort(){const it=['🍎','🐶','🍌','🐱','🍇','🐰'],fr='🍎🍌🍇';let i=0,m=0;
+ const d=()=>{if(i>=it.length)return end(0,sc(m));view('فرز السلال',`<p class="q">أين نضع هذا؟</p><div class="big">${it[i]}</div><div class="row"><button class="btn b1 lg" onclick="H('f')">🍎 فواكه</button><button class="btn b2 lg" onclick="H('a')">🐾 حيوانات</button></div>`)};
+ H=k=>{if((k==='f')===fr.includes(it[i])){snd.ok();i++;d();msg(pr())}else{m++;snd.soft();msg('قريب! جرّب السلة الثانية 💛');bump()}};d()}
+
+/* ٢ الذاكرة */
+function mem(){const c=sh(['🐶','🐱','🐸','🦋','🐶','🐱','🐸','🦋']);let op=[],mt=[],m=0,lock=0;
+ const d=()=>view('بطاقات الذاكرة',`<p class="q">اعثر على كل بطاقتين متشابهتين</p><div class="grid4">${c.map((e,k)=>{const on=mt.includes(k)||op.includes(k);return `<button class="card ${on?'on':''}" onclick="H(${k})">${on?e:'❓'}</button>`}).join('')}</div>`);
+ H=k=>{if(lock||op.includes(k)||mt.includes(k))return;op.push(k);snd.flip();d();if(op.length==2){m++;lock=1;const[a,b]=op;
+  if(c[a]===c[b]){mt.push(a,b);op=[];lock=0;snd.ok();d();msg(pr());if(mt.length==8)setTimeout(()=>end(1,m<=5?3:m<=8?2:1),800)}
+  else setTimeout(()=>{op=[];lock=0;d();msg('تقريباً! تذكّر أماكنها 🧠')},1000)}};d()}
+
+/* ٣ النمط */
+function pat(){const Q=[{s:['🔴','🔵','🔴','🔵','🔴'],a:'🔵',o:['🔵','🔴','🟢']},{s:['🐱','🐶','🐶','🐱','🐶','🐶','🐱'],a:'🐶',o:['🐱','🐶','🐰']},{s:['🍎','🍌','🍇','🍎','🍌'],a:'🍇',o:['🍇','🍎','🍌']}];let i=0,m=0;
+ const d=()=>{if(i>=Q.length)return end(2,sc(m));const q=Q[i];view('أكمل النمط',`<p class="q">ما الشكل الذي يكمل النمط؟</p><div class="seq">${q.s.map(e=>`<span>${e}</span>`).join('')}<span class="qm">❓</span></div><div class="row">${sh(q.o).map(e=>`<button class="btn alt lg" onclick="H('${e}')">${e}</button>`).join('')}</div>`)};
+ H=e=>{if(e===Q[i].a){snd.ok();i++;d();msg(pr())}else{m++;snd.soft();msg('انظر إلى النمط مرة أخرى 👀 ثم جرّب');bump()}};d()}
+
+/* ٤ المختلف */
+function odd(){const R=[['🐱','🐶'],['🍎','🍊'],['⭐','🌙']];let i=0,m=0,p;
+ const d=()=>{if(i>=3)return end(3,sc(m));p=Math.floor(Math.random()*9);const[a,b]=R[i];view('من المختلف؟',`<p class="q">اضغط على الشكل المختلف</p><div class="grid3">${Array.from({length:9},(_,k)=>`<button class="card on" onclick="H(${k})">${k===p?b:a}</button>`).join('')}</div>`)};
+ H=k=>{if(k===p){snd.ok();i++;d();msg(pr())}else{m++;snd.soft();msg('ركّز النظر.. أنت قريب 🔍');bump()}};d()}
+
+/* ٥ السلوك الإيجابي */
+function soc(){const Q=[
+ {s:'🧒🧸💔',w:'😢🧸💔',t:'صديقك وقع وانكسرت لعبته وهو حزين. ماذا تفعل؟',o:['😆 أضحك عليه','🤝 أساعده وأواسيه','🚶 أمشي وأتركه'],a:1,r:'😊🤝🧸✨',rt:'ابتسم صديقك وشكرك!'},
+ {s:'🧒🧒🎲',w:'😤😢🎲',t:'عندنا لعبة واحدة وصديقان يريدانها. ماذا نفعل؟',o:['😤 آخذها لنفسي','🔁 نتشارك ونلعب بالدور','😭 أبكي'],a:1,r:'😄😄🎲🎉',rt:'لعبتم معاً بفرح!'},
+ {s:'🌳📄🧒',w:'🌳📄😕',t:'رأيت ورقة مرمية في الحديقة. ماذا تفعل؟',o:['🗑️ أضعها في سلة المهملات','😏 أتركها مكانها','👋 أرميها بعيداً'],a:0,r:'🌳✨🧹😊',rt:'الحديقة صارت نظيفة وجميلة!'}];let i=0,m=0;
+ const d=()=>{if(i>=Q.length)return end(4,sc(m));const q=Q[i];view('تصرف جميل',`<div class="scene">${q.s}</div><p class="q">${q.t}</p><div class="col">${q.o.map((o,k)=>`<button class="btn alt lg w" onclick="H(${k})">${o}</button>`).join('')}</div>`)};
+ H=k=>{const q=Q[i];if(k===q.a){snd.ok();view('تصرف جميل',`<div class="scene pop">${q.r}</div><p class="q">${q.rt}</p><button class="btn b2 lg w" onclick="H2()">التالي ◀</button>`);msg(pr());H2=()=>{i++;d()}}
+  else{m++;snd.soft();$('.scene').textContent=q.w;bump();msg('لنفكّر كيف يشعر الآخرون 💛 جرّب اختياراً آخر')}};d()}
+
+/* QR */
+function showQR(){const url=location.href,b=$('#qrcode');$('#qrurl').textContent=url;b.innerHTML='';
+ try{if(!window.QRCode)throw 0;new QRCode(b,{text:url,width:240,height:240,correctLevel:QRCode.CorrectLevel.M})}catch(e){b.textContent='تعذّر إنشاء الرمز. تأكد من اتصال الإنترنت ثم أعد المحاولة.'}
+ $('#qr').hidden=false;snd.pick()}
+$('#qrb').onclick=showQR;$('#qrc').onclick=()=>$('#qr').hidden=true;$('#qrp').onclick=()=>print();
+start();
+</script>
+</body>
+</html>
